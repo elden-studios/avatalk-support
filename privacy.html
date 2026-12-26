@@ -77,8 +77,10 @@
   <p><strong>Your words (scripts).</strong> The text you write is sent to the text-to-speech service that
      voices it. To add captions, we keep the timing of each spoken character with the record of your
      video, which means the words are stored with that record until you use <em>Delete my data</em>.
-     When you use “Hear it first”, the preview and its timing are kept for one day so the video can
-     reuse it. When our checks flag the words of a video, we may read those words to check the
+     When you use “Hear it first”, the preview and its timing are kept for up to two days so the video
+     can reuse it. To limit how much it can be used, we also keep, for up to two days, how many
+     characters you listened to and a one-way scrambled form of your network address (never the address
+     itself). When our checks flag the words of a video, we may read those words to check the
      decision.</p>
 
   <p><strong>Recordings of your own voice for a video.</strong> If you record what your video should say,
@@ -194,7 +196,7 @@
         host the results.</li>
     <li><strong>BytePlus</strong> (Singapore) — ByteDance’s own cloud. Makes scene videos, and may make
         your other videos, from your photo, the audio of your words or your voice, and a description of the
-        scene. It hosts the finished video briefly so we can save our copy.</li>
+        scene and of how the person moves in it. It hosts the finished video briefly so we can save our copy.</li>
     <li><strong>Anthropic</strong> (United States) — checks the typed words of every video for harmful
         content before the video is made, and again before a link is made. For a scene video it may
         also read your words to write a short note of how the person moves.</li>
@@ -211,7 +213,8 @@
       <tr><th>What</th><th>Kept</th></tr>
       <tr><td>Photos and voice recordings uploaded to make a video or a look</td><td>72 hours after last use, then deleted automatically</td></tr>
       <tr><td>Your voice-permission recording</td><td>While your voice exists; deleted when you delete the voice</td></tr>
-      <tr><td>“Hear it first” previews</td><td>1 day</td></tr>
+      <tr><td>“Hear it first” previews</td><td>2 days at most</td></tr>
+      <tr><td>How much you used “Hear it first” (a number of characters and a scrambled form of your network address, not the words)</td><td>2 days at most</td></tr>
       <tr><td>Records of your videos (including caption timing)</td><td>Until you use <em>Delete my data</em></td></tr>
       <tr><td>Crash reports</td><td>90 days, or until you use <em>Delete my data</em></td></tr>
       <tr><td>Link copies</td><td>30 days at most, or until you stop sharing or delete the video</td></tr>
@@ -220,9 +223,11 @@
       <tr><td>Senders you blocked</td><td>Until you use <em>Delete my data</em>, or either account ends</td></tr>
       <tr><td>Blocks made on the link page</td><td>For as long as the blocked sender’s account exists</td></tr>
       <tr><td>Usage events</td><td>180 days</td></tr>
+      <tr><td>Your anonymous account and its sign-in records (time, network address and device type)</td><td>For as long as your account exists</td></tr>
+      <tr><td>If we stopped you from making links: when, and which link it was about</td><td>For as long as your account exists</td></tr>
       <tr><td>Credit balance and purchase records</td><td>For as long as your account exists, and as required for accounting</td></tr>
       <tr><td>Your agreement to send data to the AI providers (which version you agreed to, and when)</td><td>For as long as your account exists</td></tr>
-      <tr><td>When we refused a video you have since deleted (not what was in it)</td><td>2 days at most</td></tr>
+      <tr><td>When we refused a video, once you have used <em>Delete my data</em> (not what was in it)</td><td>2 days at most</td></tr>
       <tr><td>The token that lets us send notifications to your phone</td><td>Until it stops working (we are told when we next send), or your account is deleted</td></tr>
       <tr><td>Our private copy of each finished video</td><td>Until you use <em>Delete my data</em></td></tr>
       <tr><td>Copies held by our AI provider</td><td>A finished video’s: usually deleted within a day of our copy being saved, 7 days at most. HD versions: 21 days at most. Restyled images: 7 days at most. Speech: 2 days at most</td></tr>
@@ -236,11 +241,13 @@
         servers, your uploaded photos, your finished videos and their records, drafts, projects, previews,
         restyles, crash reports, links and the senders you blocked, and clears the special days on your
         phone. It also asks our AI
-        provider to delete its copies of your videos and HD versions. It keeps your credits and
-        purchase records (so you don’t lose what you paid for), your usage events until they expire,
-        your voice if you have one, your record of agreeing to the AI providers, the token that lets us
-        send notifications to your phone, and, for up to two days, when we refused a video (not what
-        was in it), so the daily limit on refused videos still holds.</li>
+        provider to delete its copies of your videos and HD versions. It keeps your anonymous account and its
+        sign-in records, your credits and purchase records (so you don’t lose what you paid for), your
+        usage events until they expire, your voice if you have one, your record of agreeing to the AI
+        providers, and the token that lets us send notifications to your phone. So that our limits and
+        other people’s choices still hold, it also keeps blocks other people made of you, the record if
+        we stopped you from making links, and, for up to two days, when we refused a video (not what was in it) and how much you
+        used “Hear it first” (not the words).</li>
     <li><strong>Delete my voice</strong> (Settings) stops your voice being used at once and deletes your
         voice-permission recording.</li>
     <li><strong>Deleting a video</strong> removes it from your phone and stops its link.</li>
