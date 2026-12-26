@@ -91,7 +91,8 @@
      permission phrase aloud. That recording is both your consent and the sample your synthetic voice is
      built from. A speech-recognition model run by our AI provider first listens to it, to check that the
      phrase was read. We then send it to our voice provider to create the voice, and keep it only while your voice
-     exists: <strong>when you delete your voice, the recording is deleted too</strong>. A synthetic
+     exists: <strong>when you delete your voice, the recording is deleted too</strong>. If no
+     voice could be made, the recording is deleted within 2 days. A synthetic
      voice may be treated as biometric information under laws such as the Illinois Biometric
      Information Privacy Act, the Texas Capture or Use of Biometric Identifier Act and Article 9 of the
      UK/EU GDPR. We create one only when you ask, only from a recording you make in the App for that
@@ -99,8 +100,8 @@
      write in this App. When you delete your voice, the App stops using it at once. The voice model
      itself is held by our provider, whose copy is kept under its own terms; we are working with the
      provider to remove it. For as long as your account exists we also keep a record of the voice, or of a
-     try that failed at the provider: the phrase you read, when you read it, and the provider’s
-     identifier for the voice if one was made. It shows that you agreed, and lets us ask the provider to
+     try that failed at the provider: the phrase you read, when you read it, and, if the voice
+     worked, the provider’s identifier for it. It shows that you agreed, and lets us ask the provider to
      delete its copy.</p>
 
   <p><strong>Videos and images we make for you.</strong> Finished videos, HD versions and restyled images
@@ -148,8 +149,8 @@
      details. We store your credit balance and, for each purchase, Apple’s transaction identifiers, what
      you bought, its price and currency, the country of the App Store it was bought in, whether it was a
      real or a test purchase, and the credits it added. Your anonymous account identifier is sent to Apple with each purchase so it
-     can be matched to your account. To limit abuse, we count how often your account, and a one-way
-     scrambled form of your network address (never the address itself), ask us to confirm a purchase;
+     can be matched to your account. To limit abuse, we count requests to confirm a purchase, by
+     your account and by a one-way scrambled form of your network address (never the address itself);
      those counters are deleted after 2 days.</p>
 
   <p><strong>How you use the App.</strong> We record usage events, such as the App being opened, a video
@@ -223,8 +224,8 @@
     <table class="sched">
       <tr><th>What</th><th>Kept</th></tr>
       <tr><td>Photos and voice recordings uploaded to make a video or a look</td><td>72 hours after last use, then deleted automatically</td></tr>
-      <tr><td>Your voice-permission recording</td><td>While your voice exists; deleted when you delete the voice</td></tr>
-      <tr><td>The record of a voice you made or tried to make (the phrase you read, when, and the provider’s identifier if a voice was made)</td><td>For as long as your account exists, also after you delete the voice</td></tr>
+      <tr><td>Your voice-permission recording</td><td>While your voice exists; deleted when you delete the voice. If no voice could be made: 2 days at most</td></tr>
+      <tr><td>The record of a voice you made or tried to make (the phrase you read, when, and, if the voice worked, the provider’s identifier for it)</td><td>For as long as your account exists, also after you delete the voice</td></tr>
       <tr><td>“Hear it first” previews</td><td>2 days at most</td></tr>
       <tr><td>How much you used “Hear it first” (a number of characters and a scrambled form of your network address, not the words)</td><td>2 days at most</td></tr>
       <tr><td>Records of your videos (including caption timing)</td><td>Until you use <em>Delete my data</em></td></tr>
@@ -265,8 +266,9 @@
         people made of you, reports you made about other people’s links (no longer connected to your
         account), the record if we stopped you from making links, and, for the short times in the table
         above, when we refused a video (not what was in it), how much you used “Hear it first” (not the
-        words) and the abuse-limit counters. Messages already sent to our team’s internal alerting
-        channel also stay until we delete them; you can write to us to ask for that.</li>
+        words) and the abuse-limit counters. If a video was still being made, our team’s internal
+        alerting channel gets a message with your support code. Messages in that channel stay until we
+        delete them; you can write to us to ask for that.</li>
     <li><strong>Delete my voice</strong> (Settings) stops your voice being used at once and deletes your
         voice-permission recording. The record of the voice, described in section 2, stays.</li>
     <li><strong>Deleting a video</strong> removes it from your phone and stops its link.</li>
