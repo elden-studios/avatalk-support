@@ -77,8 +77,10 @@
   <p><strong>Your words (scripts).</strong> The text you write is sent to the text-to-speech service that
      voices it. To add captions, we keep the timing of each spoken character with the record of your
      video, which means the words are stored with that record until you use <em>Delete my data</em>.
-     When you use “Hear it first”, the preview and its timing are kept for one day so the video can
-     reuse it. When our checks flag the words of a video, we may read those words to check the
+     When you use “Hear it first”, the preview and its timing are kept for up to two days so the video
+     can reuse it. To limit how much it can be used, we also keep, for up to two days, how many
+     characters you listened to and a one-way scrambled form of your network address (never the address
+     itself). When our checks flag the words of a video, we may read those words to check the
      decision.</p>
 
   <p><strong>Recordings of your own voice for a video.</strong> If you record what your video should say,
@@ -89,14 +91,18 @@
      permission phrase aloud. That recording is both your consent and the sample your synthetic voice is
      built from. A speech-recognition model run by our AI provider first listens to it, to check that the
      phrase was read. We then send it to our voice provider to create the voice, and keep it only while your voice
-     exists: <strong>when you delete your voice, the recording is deleted too</strong>. A synthetic
+     exists: <strong>when you delete your voice, the recording is deleted too</strong>. If no
+     voice could be made, the recording is deleted within 2 days. A synthetic
      voice may be treated as biometric information under laws such as the Illinois Biometric
      Information Privacy Act, the Texas Capture or Use of Biometric Identifier Act and Article 9 of the
      UK/EU GDPR. We create one only when you ask, only from a recording you make in the App for that
      purpose, and only after you have said aloud that you agree. We use it only to speak the words you
      write in this App. When you delete your voice, the App stops using it at once. The voice model
      itself is held by our provider, whose copy is kept under its own terms; we are working with the
-     provider to remove it.</p>
+     provider to remove it. For as long as your account exists we also keep a record of the voice, or of a
+     try that failed: the phrase you read, when you read it, and, if the voice
+     worked, the provider’s identifier for it. It shows that you agreed, and lets us ask the provider to
+     delete its copy.</p>
 
   <p><strong>Videos and images we make for you.</strong> Finished videos, HD versions and restyled images
      are made by our AI provider and downloaded to your phone. <strong>We keep our own private copy of each
@@ -120,13 +126,17 @@
      typed when the App asked “Who is it from?”. A link works for 30 days, or until you tap <em>Stop
      sharing</em> or delete the video; the copy is then deleted. Before a link is made, your words are
      checked automatically for harmful content (by an AI model or a word list); the words are not kept.
-     For people who open your link we count opens and store-button taps, and use a one-way scrambled
-     form of their network address (never the address itself) to limit abuse; those counters are
-     deleted after 2 days. A link’s record, without the name or the video, is kept for up to 180 days
-     after the copy is deleted so we can see whether links work. Anyone can report a link. A reported
-     video is hidden at once and reviewed by us within 48 hours; reports and any note written with them
-     are sent to our team’s internal alerting channel. People who break our rules can be stopped from
-     making links.</p>
+     For people who open your link we count opens and store-button taps, and keep the numbers and times
+     with the link’s record. To limit abuse, we also count requests by a one-way scrambled form of their network
+     address (never the address itself), and how often your account asks to make a link; these
+     abuse-limit counters are deleted after 2 days. A link’s record, without the name or the video, is
+     kept for 180 days after the copy is deleted, or until you use <em>Delete my data</em>, so we can see
+     whether links work. Anyone can report a link. A reported video is hidden at once and reviewed by us
+     within 48 hours; its copy is kept until that review is done, also if you stop sharing, unless you
+     use <em>Delete my data</em>. We keep the report (the reason, any note written with it and the date)
+     with the link’s record and, if you made it in the App, with your anonymous account identifier; it
+     is also sent to our team’s internal alerting channel. People who break our rules can be stopped
+     from making links.</p>
 
   <p><strong>Blocking a sender, if you do.</strong> Anyone sent a link can block whoever made it. A block
      made in the App keeps your account, theirs, the link it was made from and the date: their links no
@@ -139,7 +149,9 @@
      details. We store your credit balance and, for each purchase, Apple’s transaction identifiers, what
      you bought, its price and currency, the country of the App Store it was bought in, whether it was a
      real or a test purchase, and the credits it added. Your anonymous account identifier is sent to Apple with each purchase so it
-     can be matched to your account.</p>
+     can be matched to your account. To limit abuse, we count requests to confirm a purchase, by
+     your account and by a one-way scrambled form of your network address (never the address itself);
+     those counters are deleted after 2 days.</p>
 
   <p><strong>How you use the App.</strong> We record usage events, such as the App being opened, a video
      being requested, finished or watched, a share, a purchase screen being shown, or a button such as
@@ -174,7 +186,8 @@
     <li><strong>Your explicit consent</strong>: creating a voice of your own. You can withdraw it by
         deleting your voice.</li>
     <li><strong>Our legitimate interests</strong>: keeping the service secure, preventing abuse,
-        handling reports, understanding how the App is used, and fixing crashes.</li>
+        handling reports, keeping proof that you agreed to a voice of your own, understanding how the
+        App is used, and fixing crashes.</li>
     <li><strong>Legal obligations</strong>: keeping purchase records.</li>
   </ul>
 
@@ -194,9 +207,11 @@
         host the results.</li>
     <li><strong>BytePlus</strong> (Singapore) — ByteDance’s own cloud. Makes scene videos, and may make
         your other videos, from your photo, the audio of your words or your voice, and a description of the
-        scene. It hosts the finished video briefly so we can save our copy.</li>
+        scene and of how the person moves in it. It hosts the finished video briefly so we can save our
+        copy.</li>
     <li><strong>Anthropic</strong> (United States) — checks the typed words of every video for harmful
-        content before the video is made, and again before a link is made.</li>
+        content before the video is made, and again before a link is made. For a scene video it may
+        also read your words to write a short note of how the person moves.</li>
     <li><strong>Cloudflare</strong> — serves the web page your link opens.</li>
     <li><strong>Apple</strong> — payments, notifications and crash reports.</li>
     <li><strong>Our team’s internal alerting tool</strong> — receives link reports, blocks and
@@ -209,35 +224,53 @@
     <table class="sched">
       <tr><th>What</th><th>Kept</th></tr>
       <tr><td>Photos and voice recordings uploaded to make a video or a look</td><td>72 hours after last use, then deleted automatically</td></tr>
-      <tr><td>Your voice-permission recording</td><td>While your voice exists; deleted when you delete the voice</td></tr>
-      <tr><td>“Hear it first” previews</td><td>1 day</td></tr>
+      <tr><td>Your voice-permission recording</td><td>While your voice exists; deleted when you delete the voice. If no voice could be made: 2 days at most</td></tr>
+      <tr><td>The record of a voice you made or tried to make (the phrase you read, when, and, if the voice worked, the provider’s identifier for it)</td><td>For as long as your account exists, also after you delete the voice</td></tr>
+      <tr><td>“Hear it first” previews</td><td>2 days at most</td></tr>
+      <tr><td>How much you used “Hear it first” (a number of characters and a scrambled form of your network address, not the words)</td><td>2 days at most</td></tr>
       <tr><td>Records of your videos (including caption timing)</td><td>Until you use <em>Delete my data</em></td></tr>
       <tr><td>Crash reports</td><td>90 days, or until you use <em>Delete my data</em></td></tr>
-      <tr><td>Link copies</td><td>30 days at most, or until you stop sharing or delete the video</td></tr>
-      <tr><td>Link records (without the name or video)</td><td>Up to 180 days after the copy is deleted</td></tr>
-      <tr><td>Abuse-limit counters about link viewers</td><td>2 days</td></tr>
+      <tr><td>Link copies</td><td>30 days, or until you stop sharing or delete the video; a reported one stays at least until we have reviewed it. <em>Delete my data</em> deletes them all at once</td></tr>
+      <tr><td>Link records (without the name or video), with the number and times of opens and store-button taps</td><td>180 days after the copy is deleted, or until you use <em>Delete my data</em></td></tr>
+      <tr><td>Reports about a link (the reason, any note and the date)</td><td>For as long as the link’s record</td></tr>
+      <tr><td>Messages in our team’s internal alerting channel (link reports, blocks and operational alerts; some name a link or an account identifier)</td><td>Until we delete them; <em>Delete my data</em> does not remove them</td></tr>
+      <tr><td>Abuse-limit counters (opening, reporting, blocking and making links, and confirming purchases)</td><td>2 days</td></tr>
       <tr><td>Senders you blocked</td><td>Until you use <em>Delete my data</em>, or either account ends</td></tr>
       <tr><td>Blocks made on the link page</td><td>For as long as the blocked sender’s account exists</td></tr>
       <tr><td>Usage events</td><td>180 days</td></tr>
+      <tr><td>Your anonymous account and its sign-in records (time, network address and device type)</td><td>For as long as your account exists</td></tr>
+      <tr><td>If we stopped you from making links: when, and which link it was about</td><td>For as long as your account exists</td></tr>
       <tr><td>Credit balance and purchase records</td><td>For as long as your account exists, and as required for accounting</td></tr>
       <tr><td>Your agreement to send data to the AI providers (which version you agreed to, and when)</td><td>For as long as your account exists</td></tr>
+      <tr><td>When we refused a video, once you have used <em>Delete my data</em> (not what was in it)</td><td>2 days at most</td></tr>
+      <tr><td>The token that lets us send notifications to your phone</td><td>Until it stops working (we are told when we next send), or your account is deleted</td></tr>
       <tr><td>Our private copy of each finished video</td><td>Until you use <em>Delete my data</em></td></tr>
       <tr><td>Copies held by our AI provider</td><td>A finished video’s: usually deleted within a day of our copy being saved, 7 days at most. HD versions: 21 days at most. Restyled images: 7 days at most. Speech: 2 days at most</td></tr>
       <tr><td>Copies held by BytePlus</td><td>Its link to a finished video: 1 hour. BytePlus does not say how long it keeps the rest</td></tr>
     </table>
   </div>
+  <p>Automatic clean-up runs once a day, so something can stay up to a day longer than the time shown,
+     except where it says “at most”.</p>
 
   <h2>6. Deleting your data</h2>
   <ul>
     <li><strong>Delete my data</strong> (Settings → Danger zone) deletes, on your phone and on our
-        servers, your uploaded photos, your finished videos and their records, drafts, projects, previews,
-        restyles, crash reports, links and the senders you blocked, and clears the special days on your
-        phone. It also asks our AI
-        provider to delete its copies of your videos and HD versions. It keeps your credits and
-        purchase records (so you don’t lose what you paid for), your usage events until they expire,
-        your voice if you have one, and your record of agreeing to the AI providers.</li>
+        servers, your uploaded photos and voice recordings, your finished videos and their records, drafts,
+        projects, previews, restyles, crash reports, links and the senders you blocked, and clears the
+        special days on your phone. It also asks our AI provider to delete its copies of your videos and
+        HD versions. It keeps your anonymous account and its sign-in records, your credits and purchase
+        records (so you don’t lose what you paid for), your usage events until they expire, your voice
+        and its permission recording if you have one, the record of any voice you made or tried to make,
+        your record of agreeing to the AI providers, and the token that lets us send notifications to
+        your phone. So that our limits and other people’s choices still hold, it also keeps blocks other
+        people made of you, reports you made about other people’s links (no longer connected to your
+        account), the record if we stopped you from making links, and, for the short times in the table
+        above, when we refused a video (not what was in it), how much you used “Hear it first” (not the
+        words) and the abuse-limit counters. If a video was still being made, our team’s internal
+        alerting channel gets a message with your support code. Messages in that channel stay until we
+        delete them; you can write to us to ask for that.</li>
     <li><strong>Delete my voice</strong> (Settings) stops your voice being used at once and deletes your
-        voice-permission recording.</li>
+        voice-permission recording. The record of the voice, described in section 2, stays.</li>
     <li><strong>Deleting a video</strong> removes it from your phone and stops its link.</li>
     <li><strong>Everything else</strong>: email us with your support code and we will delete your
         account and the rest of your data, and ask our providers to delete their copies, within 30 days,
